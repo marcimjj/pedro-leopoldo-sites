@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contabilidade Barros | Contabilidade Inteligente em Pedro Leopoldo - MG</title>
+  <meta name="description" content="Mais de 21 anos de experiência em Contabilidade Inteligente em Pedro Leopoldo - MG. Assessoria Fiscal, Contábil, RH, Legalizações, Mentorias e Consultoria para MEIs, micro, pequenas e médias empresas.">
+  <meta property="og:title" content="Contabilidade Barros | Contabilidade Inteligente para Fazer Diferente">
+  <meta property="og:description" content="Nota 5,0 no Google Maps e mais de 21 anos acelerando empresas em Pedro Leopoldo - MG.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B1F1A'/%3E%3Cpath d='M18 44V20h14c6 0 10 3 10 7.5 0 3-1.8 5.2-4.8 6 4 .8 6.8 3.4 6.8 7 0 5-4.3 8.5-11 8.5H18Zm9-15h4.5c2.2 0 3.5-1 3.5-2.6S33.7 24 31.5 24H27v5Zm0 10.5h5.5c2.5 0 4-1.1 4-2.9s-1.5-2.9-4-2.9H27v5.8Z' fill='%2334D399'/%3E%3C/svg%3E">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AccountingService",
+    "name": "Contabilidade Barros",
+    "telephone": "+55-31-3661-2326",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Rua Professor Bicalho, 34 - Centro",
+      "addressLocality": "Pedro Leopoldo",
+      "addressRegion": "MG",
+      "postalCode": "33250-078",
+      "addressCountry": "BR"
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "5.0",
+      "reviewCount": "12"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #F5F7F6;
+      --surface: #FFFFFF;
+      --forest: #0B1F1A;
+      --forest-mid: #13352C;
+      --emerald: #0C6B50;
+      --emerald-bright: #34D399;
+      --mint: #E2F4EC;
+      --ink: #121E1B;
+      --muted: #465752;
+      --border: #DCE4E0;
+      --radius: 18px;
+      --shadow: 0 20px 48px rgba(11, 31, 26, 0.08);
+      --sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--emerald-bright); outline-offset: 3px; border-radius: 6px; }
+    .container { width: min(1160px, 92%); margin-inline: auto; }
+
+    .preview-bar {
+      background: var(--forest);
+      color: #D2E6DF;
+      font-size: 0.875rem;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .preview-bar .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .preview-bar a { color: #6EE7B7; font-weight: 600; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(245, 247, 246, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 15px 0;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .logo-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--forest);
+      color: var(--emerald-bright);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+    .brand-name { font-weight: 800; font-size: 1.12rem; color: var(--forest); line-height: 1.15; letter-spacing: -0.02em; }
+    .brand-tag { display: block; font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--emerald); font-weight: 700; }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 24px;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 8px 4px;
+    }
+    .nav-links a:hover { color: var(--forest); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      text-decoration: none;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: transform 0.16s, background 0.16s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--emerald); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--forest-mid); }
+    .btn-dark { background: var(--forest); color: #FFFFFF; }
+    .btn-outline { border-color: var(--forest); color: var(--forest); background: transparent; }
+    .btn-outline:hover { background: var(--mint); }
+
+    .menu-toggle {
+      display: none;
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--forest);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--forest);
+      color: #F2F8F5;
+      padding: clamp(48px, 6.5vw, 88px) 0;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: clamp(28px, 5vw, 56px);
+      align-items: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      color: #A7F3D0;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 4vw, 3.25rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin: 0 0 18px;
+      font-weight: 800;
+    }
+    .hero h1 span { color: var(--emerald-bright); }
+    .hero-lead {
+      color: #C2D8D0;
+      font-size: 1.08rem;
+      margin: 0 0 28px;
+      max-width: 54ch;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 32px; }
+    .btn-hero-light { background: #FFFFFF; color: var(--forest); }
+    .btn-hero-ghost { border-color: rgba(255, 255, 255, 0.35); color: #FFFFFF; }
+    .btn-hero-ghost:hover { background: rgba(255, 255, 255, 0.1); }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .metrics strong { display: block; font-size: 1.5rem; color: #FFFFFF; font-weight: 800; }
+    .metrics span { font-size: 0.84rem; color: #A6C3B9; }
+
+    .hero-visual {
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.35);
+    }
+    .hero-visual img { width: 100%; aspect-ratio: 1200 / 670; object-fit: cover; }
+
+    section { padding: clamp(54px, 6.5vw, 88px) 0; }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      font-weight: 800;
+      color: var(--emerald);
+      margin-bottom: 10px;
+    }
+    h2 {
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      letter-spacing: -0.025em;
+      color: var(--forest);
+      line-height: 1.18;
+      margin: 0 0 12px;
+      font-weight: 800;
+    }
+    .section-head { max-width: 650px; margin-bottom: 40px; }
+    .section-head p { margin: 0; color: var(--muted); }
+
+    /* Bento Services */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: 0 8px 24px rgba(11, 31, 26, 0.04);
+    }
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--mint);
+      color: var(--emerald);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 1.2rem; color: var(--forest); }
+    .card p { margin: 0; color: var(--muted); font-size: 0.96rem; }
+
+    /* Consulting strip */
+    .consulting-band {
+      background: var(--surface);
+      border-block: 1px solid var(--border);
+    }
+    .pillars-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .pillar {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .pillar h3 { margin: 0 0 8px; color: var(--forest); font-size: 1.15rem; }
+    .pillar p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+
+    /* Testimonial + Values */
+    .split-2 {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+    .quote-panel {
+      background: var(--forest);
+      color: #E7F4EF;
+      border-radius: 22px;
+      padding: clamp(28px, 4vw, 42px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .quote-panel blockquote {
+      margin: 16px 0 22px;
+      font-size: 1.2rem;
+      line-height: 1.55;
+      font-weight: 500;
+      color: #FFFFFF;
+    }
+    .values-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: clamp(28px, 4vw, 40px);
+    }
+    .values-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .values-tags span {
+      background: var(--mint);
+      color: var(--forest);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    /* Contact */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: clamp(24px, 4vw, 36px);
+      box-shadow: var(--shadow);
+    }
+    .info-row { padding: 14px 0; border-bottom: 1px solid var(--border); }
+    .info-row:last-of-type { border-bottom: 0; }
+    .info-row strong { display: block; color: var(--forest); font-size: 0.9rem; }
+    .info-row span, .info-row a { color: var(--muted); text-decoration: none; }
+
+    .field { margin-bottom: 16px; }
+    .field label { display: block; font-weight: 700; font-size: 0.88rem; color: var(--forest); margin-bottom: 6px; }
+    .field input, .field select {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font: inherit;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .form-feedback {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--mint);
+      color: var(--forest);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    footer {
+      background: var(--forest);
+      color: #BDD3CB;
+      padding: 36px 0;
+      font-size: 0.9rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    footer a { color: #6EE7B7; }
+
+    @media (max-width: 920px) {
+      .hero-grid, .grid-4, .pillars-3, .split-2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .nav-links, .header-cta { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .site-header.nav-open .nav-links {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+        padding: 16px 4%;
+        gap: 6px;
+      }
+      .site-header.nav-open .nav-links a { padding: 12px 6px; }
+      .metrics { grid-template-columns: 1fr; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-bar">
+    <div class="container">
+      <span>Proposta de Novo Site · <strong>Contabilidade Barros</strong> (Pedro Leopoldo - MG)</span>
+      <span><a href="./relatorio.html">Ver Relatório Técnico (Antes x Depois)</a> · <a href="../index.html">Todos os projetos</a></span>
+    </div>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand">
+        <span class="logo-badge" aria-hidden="true">B</span>
+        <span>
+          <span class="brand-name">Contabilidade Barros</span>
+          <span class="brand-tag">Barros Inteligente · +21 anos</span>
+        </span>
+      </a>
+
+      <nav aria-label="Navegação principal">
+        <ul class="nav-links">
+          <li><a href="#solucoes">Serviços</a></li>
+          <li><a href="#aceleracao">Mentorias &amp; Consultoria</a></li>
+          <li><a href="#sobre">Sobre Nós</a></li>
+          <li><a href="#reuniao">Agendar Reunião</a></li>
+        </ul>
+      </nav>
+
+      <a class="btn btn-primary header-cta" href="#reuniao">Agendar Reunião</a>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:inline-block;vertical-align:-2px;"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> 5,0 no Google Maps · Pedro Leopoldo - MG</div>
+          <h1>Contabilidade <span>inteligente</span> para acelerar o seu negócio.</h1>
+          <p class="hero-lead">
+            Há mais de <strong>21 anos</strong> unindo assessoria técnica, planejamento estratégico e tecnologia para dar tranquilidade a MEIs, micro, pequenas e médias empresas.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-hero-light" href="#reuniao">Agendar diagnóstico gratuito</a>
+            <a class="btn btn-hero-ghost" href="tel:+553136612326">Ligar: (31) 3661-2326</a>
+          </div>
+          <div class="metrics">
+            <div>
+              <strong>+21 anos</strong>
+              <span>De atuação no mercado contábil</span>
+            </div>
+            <div>
+              <strong>5,0 <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:inline-block;vertical-align:-2px;"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></strong>
+              <span>Avaliação máxima no Google</span>
+            </div>
+            <div>
+              <strong>360°</strong>
+              <span>Fiscal, Contábil, RH &amp; Legalizações</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="./assets/hero.webp" srcset="./assets/hero-mobile.webp 720w, ./assets/hero.webp 1200w" sizes="(max-width: 760px) 92vw, 560px" width="1200" height="670" fetchpriority="high" decoding="async" alt="Escritório moderno de consultoria e contabilidade estratégica com iluminação natural">
+        </div>
+      </div>
+    </section>
+
+    <section id="solucoes">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Assessoria Completa</span>
+          <h2>Soluções sólidas para MEIs, micro, pequenas e médias empresas</h2>
+          <p>Trabalhamos lado a lado com o empresário para manter a empresa em dia e transformar números em decisões mais lucrativas.</p>
+        </div>
+        <div class="grid-4">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">01</div>
+            <h3>Assessoria Contábil</h3>
+            <p>Escrituração clara, balanços e demonstrativos precisos para sustentar o crescimento da sua empresa com segurança.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">02</div>
+            <h3>Planejamento Fiscal &amp; Tributário</h3>
+            <p>Análise do melhor enquadramento tributário e gestão rigorosa das obrigações fiscais para evitar custos desnecessários.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">03</div>
+            <h3>Recursos Humanos &amp; Folha</h3>
+            <p>Gestão de departamento pessoal, folha de pagamento, admissões, rotinas trabalhistas e conformidade previdenciária.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">04</div>
+            <h3>Legalizações &amp; Abertura</h3>
+            <p>Abertura ágil de empresas, alterações contratuais, regularização documental e migração simplificada de contabilidade.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="aceleracao" class="consulting-band">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Além das Guias</span>
+          <h2>Mentorias, Consultoria e Treinamentos Empresariais</h2>
+          <p>Diferencial da Barros Inteligente: apoiamos a gestão do seu negócio do planejamento à execução.</p>
+        </div>
+        <div class="pillars-3">
+          <article class="pillar">
+            <h3>Mentorias para Empresários</h3>
+            <p>Acompanhamento próximo para estruturar finanças, precificação e organização empresarial no dia a dia.</p>
+          </article>
+          <article class="pillar">
+            <h3>Consultoria Estratégica</h3>
+            <p>Diagnóstico orientado a resultados para consolidar sua empresa, reduzir gargalos e sustentar a expansão.</p>
+          </article>
+          <article class="pillar">
+            <h3>Treinamentos de Equipe</h3>
+            <p>Capacitação prática para alinhar processos internos, controles financeiros e boas práticas de gestão.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre">
+      <div class="container split-2">
+        <div class="quote-panel">
+          <div>
+            <span class="eyebrow" style="color: var(--emerald-bright);">Parceria Reconhecida</span>
+            <blockquote>
+              “A Contabilidade Barros hoje nos apoia em todos os sentidos na aceleração do nosso negócio. É uma parceira de estratégia, execução de todo planejamento e aprimoramento de todas as ações.”
+            </blockquote>
+          </div>
+          <div>
+            <strong>Edivalter Connect</strong>
+            <div style="color: #9CC2B5; font-size: 0.9rem;">Cliente parceiro · Contabilidade Barros</div>
+          </div>
+        </div>
+
+        <div class="values-panel">
+          <span class="eyebrow">Cultura &amp; Propósito</span>
+          <h2 style="font-size: 1.75rem;">Nossa Missão e Valores</h2>
+          <p style="color: var(--muted);">
+            <strong>Missão:</strong> Fornecer serviços de excelência aos nossos clientes, oferecendo a tranquilidade necessária para tomar grandes decisões empresariais.
+          </p>
+          <p style="color: var(--muted);">
+            <strong>Visão:</strong> Ser referência em soluções contábeis inteligentes, fortalecendo empresas em alianças sérias e duradouras.
+          </p>
+          <div class="values-tags" aria-label="Valores da empresa">
+            <span>Ética profissional</span>
+            <span>Comprometimento</span>
+            <span>Qualidade</span>
+            <span>Transparência</span>
+            <span>Dinamismo</span>
+            <span>Integridade</span>
+            <span>Parceria</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reuniao" style="padding-top: 0;">
+      <div class="container split-2">
+        <div class="panel">
+          <span class="eyebrow">Onde Estamos</span>
+          <h2>Fale com a Contabilidade Barros</h2>
+          <div class="info-row">
+            <strong>Endereço</strong>
+            <span>Rua Professor Bicalho, 34 – Centro, Pedro Leopoldo/MG · CEP 33250-078</span>
+          </div>
+          <div class="info-row">
+            <strong>Telefone (Segunda a Sexta)</strong>
+            <a href="tel:+553136612326">(31) 3661-2326</a>
+          </div>
+          <div class="info-row">
+            <strong>Instagram Oficial</strong>
+            <a href="https://www.instagram.com/barrosinteligente/" target="_blank" rel="noopener noreferrer">@barrosinteligente</a>
+          </div>
+          <div style="margin-top: 22px; display: flex; flex-wrap: wrap; gap: 12px;">
+            <a class="btn btn-dark" href="tel:+553136612326">Ligar Agora</a>
+            <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&query=Rua+Professor+Bicalho+34+Pedro+Leopoldo+MG" target="_blank" rel="noopener noreferrer">Abrir no Google Maps</a>
+          </div>
+        </div>
+
+        <div class="panel">
+          <span class="eyebrow">Diagnóstico Rápido</span>
+          <h3 style="font-size: 1.45rem; color: var(--forest); margin: 0 0 16px;">Agende uma reunião com nossos especialistas</h3>
+          <form id="barrosForm">
+            <div class="field">
+              <label for="nome">Seu nome</label>
+              <input id="nome" type="text" placeholder="Ex.: Carlos Eduardo" required>
+            </div>
+            <div class="field">
+              <label for="porte">Porte da empresa</label>
+              <select id="porte">
+                <option value="Quero abrir minha empresa">Quero abrir minha empresa</option>
+                <option value="MEI">MEI</option>
+                <option value="Micro ou Pequena Empresa">Micro ou Pequena Empresa</option>
+                <option value="Média Empresa">Média Empresa</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="objetivo">Principal necessidade</label>
+              <select id="objetivo">
+                <option value="Assessoria Contábil e Fiscal completa">Assessoria Contábil e Fiscal completa</option>
+                <option value="Redução legal de impostos / Planejamento Tributário">Planejamento Tributário</option>
+                <option value="Mentoria ou Consultoria Empresarial">Mentoria ou Consultoria Empresarial</option>
+                <option value="Migrar minha contabilidade">Migrar minha contabilidade</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Solicitar contato</button>
+            <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>Contabilidade Barros · Barros Inteligente</strong> · R. Professor Bicalho, 34 – Centro, Pedro Leopoldo - MG
+      </div>
+      <div>
+        <a href="./relatorio.html">Relatório Técnico de Performance</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const header = document.getElementById('siteHeader');
+    const toggle = document.getElementById('menuToggle');
+    toggle.addEventListener('click', () => {
+      const open = header.classList.toggle('nav-open');
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+    document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => {
+      header.classList.remove('nav-open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }));
+    document.getElementById('barrosForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nome = document.getElementById('nome').value.trim();
+      const porte = document.getElementById('porte').value;
+      const obj = document.getElementById('objetivo').value;
+      const fb = document.getElementById('formFeedback');
+      fb.textContent = `Obrigado, ${nome}! Solicitação preparada para ${porte} (${obj}). Em produção, este formulário integra direto ao WhatsApp oficial ou CRM da Contabilidade Barros — ou ligue agora: (31) 3661-2326.`;
+      fb.style.display = 'block';
+    });
+  </script>
+</body>
+</html>

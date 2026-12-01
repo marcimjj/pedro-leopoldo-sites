@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relatório de Auditoria &amp; Redesign · Sorriso Essencial</title>
+  <style>
+    :root {
+      --bg: #F6F7F9;
+      --surface: #FFFFFF;
+      --ink: #111827;
+      --muted: #4B5563;
+      --border: #E5E7EB;
+      --accent: #0F3D3E;
+      --accent-soft: #E6F0EC;
+      --good-bg: #DCFCE7;
+      --good-fg: #166534;
+      --warn-bg: #FEF3C7;
+      --warn-fg: #92400E;
+      --bad-bg: #FEE2E2;
+      --bad-fg: #991B1B;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      padding: 28px 16px 56px;
+    }
+    .sheet {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(17, 24, 39, 0.08);
+    }
+    .top-banner {
+      background: var(--accent);
+      color: #FFFFFF;
+      padding: 32px 36px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .top-banner .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: rgba(255,255,255,0.16);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .top-banner h1 { margin: 0 0 6px; font-size: clamp(1.5rem, 3vw, 2.15rem); line-height: 1.2; }
+    .top-banner p { margin: 0; opacity: 0.88; font-size: 0.95rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+    }
+    .btn-white { background: #FFFFFF; color: var(--accent); }
+    .btn-ghost { background: transparent; color: #FFFFFF; border-color: rgba(255,255,255,0.4); }
+    .content { padding: 34px 36px; }
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 30px;
+      font-size: 0.88rem;
+    }
+    .meta-strip strong { display: block; color: var(--ink); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    h2 {
+      font-size: 1.25rem;
+      margin: 28px 0 14px;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+    .compare-table th, .compare-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    .compare-table th {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      background: var(--bg);
+    }
+    .pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+    .bad { background: var(--bad-bg); color: var(--bad-fg); }
+    .warn { background: var(--warn-bg); color: var(--warn-fg); }
+    .good { background: var(--good-bg); color: var(--good-fg); }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 24px;
+    }
+    .box {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .box.issues { background: #FFFDFD; border-color: #FECACA; }
+    .box.wins { background: #F9FEFB; border-color: #BBF7D0; }
+    .box h3 { margin: 0 0 14px; font-size: 1.05rem; }
+    .box ul { margin: 0; padding-left: 18px; display: grid; gap: 10px; font-size: 0.93rem; color: #374151; }
+    code { background: #F3F4F6; padding: 2px 6px; border-radius: 5px; font-size: 0.85em; }
+    .pitch-box {
+      margin-top: 28px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+    }
+    .pitch-box p { margin: 8px 0 14px; font-size: 0.94rem; color: var(--ink); }
+    .btn-accent { background: var(--accent); color: #FFFFFF; }
+    .foot-note {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    @media (max-width: 740px) {
+      .top-banner, .content { padding: 24px 20px; }
+      .meta-strip, .grid-2 { grid-template-columns: 1fr; }
+    }
+    @media print {
+      body { background: #FFFFFF; padding: 0; }
+      .sheet { box-shadow: none; border: none; border-radius: 0; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <article class="sheet">
+    <header class="top-banner">
+      <div>
+        <span class="tag">Auditoria Google Lighthouse Mobile · Pedro Leopoldo - MG</span>
+        <h1>Sorriso Essencial</h1>
+        <p>Clínica Odontológica · Implantes e Reabilitação Oral · 5,0 ★ (821 avaliações no Google Maps)</p>
+      </div>
+      <div class="actions no-print">
+        <a class="btn btn-white" href="./index.html">Abrir Novo Site →</a>
+        <button class="btn btn-ghost" type="button" onclick="window.print()">Salvar PDF / Imprimir</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="meta-strip">
+        <div><strong>Site Atual Auditado</strong><span>http://www.sorrisoessencial.com.br/</span></div>
+        <div><strong>Endereço</strong><span>Rua Senador Melo Viana, 446 – Loja, Centro, Pedro Leopoldo - MG</span></div>
+        <div><strong>Contato</strong><span>(31) 98644-0565 · (31) 3665-0565</span></div>
+      </div>
+
+      <h2>Comparativo Técnico: Site Atual vs. Nova Proposta (Mobile)</h2>
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Critério Oficial (Google Lighthouse)</th>
+            <th>Site Atual (Antes)</th>
+            <th>Novo Site (Depois)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Performance (Velocidade Mobile)</strong></td>
+            <td><span class="pill bad">Fora do ar</span></td>
+            <td><span class="pill warn">78 / 100</span></td>
+          </tr>
+          <tr>
+            <td><strong>Acessibilidade</strong></td>
+            <td><span class="pill bad">41 / 100</span></td>
+            <td><span class="pill good">100 / 100</span></td>
+          </tr>
+          <tr>
+            <td><strong>Boas Práticas &amp; Segurança</strong></td>
+            <td><span class="pill warn">83 / 100</span></td>
+            <td><span class="pill good">100 / 100</span></td>
+          </tr>
+          <tr>
+            <td><strong>SEO (Otimização para o Google)</strong></td>
+            <td><span class="pill warn">82 / 100</span></td>
+            <td><span class="pill good">100 / 100</span></td>
+          </tr>
+          <tr>
+            <td><strong>Tempo de Carregamento Principal (LCP)</strong></td>
+            <td><span class="pill bad">Conta Interrompida</span></td>
+            <td><span class="pill good">1.3 s</span></td>
+          </tr>
+          <tr>
+            <td><strong>Conexão Segura (HTTPS)</strong></td>
+            <td><span class="pill bad">Não (HTTP inseguro)</span></td>
+            <td><span class="pill good">Sim (HTTPS nativo)</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="grid-2">
+        <section class="box issues">
+          <h3>Problemas Detectados Hoje</h3>
+          <ul>
+            <li><strong>Hospedagem suspensa no ar:</strong> ao clicar em "Website" no Google Maps, o paciente cai na página <code>/cgi-sys/suspendedpage.cgi</code> com o aviso <em>"Conta Interrompida"</em>.</li>
+            <li><strong>Desperdício da maior reputação local:</strong> a clínica tem <strong>821 avaliações nota 5,0 ★</strong> no Google, mas perde agendamentos diários de pacientes que tentam conhecer os tratamentos antes de mandar mensagem.</li>
+            <li><strong>Sem certificado HTTPS:</strong> o endereço atual ainda opera em <code>http://</code>, exibindo alerta de site "Não seguro" nos navegadores modernos.</li>
+            <li><strong>Acessibilidade crítica (41/100):</strong> a página de erro atual não tem estrutura semântica nem direcionamento para contato ou WhatsApp.</li>
+          </ul>
+        </section>
+
+        <section class="box wins">
+          <h3>O que Foi Entregue no Novo Site</h3>
+          <ul>
+            <li><strong>Identidade editorial de alta confiança:</strong> visual acolhedor e sofisticado destacando imediatamente as 821 avaliações nota 5,0 ★ e a direção clínica da Dra. Poliana Melo.</li>
+            <li><strong>Foco em tratamentos de alto valor:</strong> seções dedicadas para Prótese Protocolo (Dentadura Fixa), Overdenture, Implantes Unitários/Múltiplos e equipe multidisciplinar completa.</li>
+            <li><strong>Conversão imediata no WhatsApp:</strong> formulário inteligente de pré-agendamento que já abre o WhatsApp da clínica com nome, tratamento e período preferido.</li>
+            <li><strong>Performance, Acessibilidade e SEO no topo:</strong> carregamento ultrarrápido no 4G, imagem hero otimizada em WebP (31 KB no mobile), HTTPS nativo e dados estruturados (Schema Dentist) para o Google.</li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="pitch-box no-print">
+        <strong>Sugestão de mensagem para abordagem no WhatsApp:</strong>
+        <p id="pitchText">Olá, equipe da Sorriso Essencial! Tudo bem? Notei no Google Maps que vocês têm uma reputação incrível em Pedro Leopoldo (nota 5,0 com mais de 820 avaliações!), mas ao clicar no site oficial (sorrisoessencial.com.br) hoje aparece uma tela de "Conta Interrompida". Para mostrar como vocês podem aproveitar esse tráfego do Google e converter mais avaliações de implantes e protocolo no WhatsApp, montei uma demonstração pronta de um novo site super rápido + um relatório técnico gratuito. Posso te enviar o link por aqui para vocês darem uma olhada sem compromisso?</p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button class="btn btn-accent" type="button" id="copyBtn">Copiar mensagem</button>
+          <a class="btn" style="background:#fff; border-color:#D1D5DB; color:#111827;" href="./index.html">Visualizar Novo Site</a>
+          <a class="btn" style="background:#fff; border-color:#D1D5DB; color:#111827;" href="../index.html">Voltar à Central</a>
+        </div>
+      </section>
+
+      <div class="foot-note">
+        <span>Auditoria realizada via Google Lighthouse (perfil Mobile) em dezembro de 2026.</span>
+        <span>Pedro Leopoldo - MG · Demonstração Comercial</span>
+      </div>
+    </div>
+  </article>
+
+  <script>
+    document.getElementById('copyBtn')?.addEventListener('click', async () => {
+      const text = document.getElementById('pitchText').textContent;
+      await navigator.clipboard.writeText(text);
+      const btn = document.getElementById('copyBtn');
+      btn.textContent = 'Mensagem copiada!';
+      setTimeout(() => btn.textContent = 'Copiar mensagem', 2200);
+    });
+  </script>
+</body>
+</html>

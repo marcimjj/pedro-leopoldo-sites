@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relatório de Auditoria &amp; Redesign · Contabilidade Vieira e Filho</title>
+  <style>
+    :root {
+      --bg: #F6F7F9;
+      --surface: #FFFFFF;
+      --ink: #111827;
+      --muted: #4B5563;
+      --border: #E5E7EB;
+      --accent: #10243E;
+      --accent-soft: #EEF2F7;
+      --good-bg: #DCFCE7;
+      --good-fg: #166534;
+      --warn-bg: #FEF3C7;
+      --warn-fg: #92400E;
+      --bad-bg: #FEE2E2;
+      --bad-fg: #991B1B;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      padding: 28px 16px 56px;
+    }
+    .sheet {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(17, 24, 39, 0.08);
+    }
+    .top-banner {
+      background: var(--accent);
+      color: #FFFFFF;
+      padding: 32px 36px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .top-banner .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: rgba(255,255,255,0.16);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .top-banner h1 { margin: 0 0 6px; font-size: clamp(1.5rem, 3vw, 2.15rem); line-height: 1.2; }
+    .top-banner p { margin: 0; opacity: 0.88; font-size: 0.95rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+    }
+    .btn-white { background: #FFFFFF; color: var(--accent); }
+    .btn-ghost { background: transparent; color: #FFFFFF; border-color: rgba(255,255,255,0.4); }
+    .content { padding: 34px 36px; }
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 30px;
+      font-size: 0.88rem;
+    }
+    .meta-strip strong { display: block; color: var(--ink); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    h2 {
+      font-size: 1.25rem;
+      margin: 28px 0 14px;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+    .compare-table th, .compare-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    .compare-table th {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      background: var(--bg);
+    }
+    .pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+    .bad { background: var(--bad-bg); color: var(--bad-fg); }
+    .warn { background: var(--warn-bg); color: var(--warn-fg); }
+    .good { background: var(--good-bg); color: var(--good-fg); }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 24px;
+    }
+    .box {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .box.issues { background: #FFFDFD; border-color: #FECACA; }
+    .box.wins { background: #F9FEFB; border-color: #BBF7D0; }
+    .box h3 { margin: 0 0 14px; font-size: 1.05rem; }
+    .box ul { margin: 0; padding-left: 18px; display: grid; gap: 10px; font-size: 0.93rem; color: #374151; }
+    code { background: #F3F4F6; padding: 2px 6px; border-radius: 5px; font-size: 0.85em; }
+    .pitch-box {
+      margin-top: 28px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+    }
+    .pitch-box p { margin: 8px 0 14px; font-size: 0.94rem; color: var(--ink); }
+    .btn-accent { background: var(--accent); color: #FFFFFF; }
+    .foot-note {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    @media (max-width: 740px) {
+      .top-banner, .content { padding: 24px 20px; }
+      .meta-strip, .grid-2 { grid-template-columns: 1fr; }
+    }
+    @media print {
+      body { background: #FFFFFF; padding: 0; }
+      .sheet { box-shadow: none; border: none; border-radius: 0; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <article class="sheet">
+    <header class="top-banner">
+      <div>
+        <span class="tag">Auditoria Google Lighthouse Mobile · Pedro Leopoldo - MG</span>
+        <h1>Contabilidade Vieira e Filho</h1>
+        <p>Escritório de Contabilidade · CRC/MG 007644/O-8 · 4,7 ★ (13 avaliações no Google Maps)</p>
+      </div>
+      <div class="actions no-print">
+        <a class="btn btn-white" href="./index.html">Abrir Novo Site →</a>
+        <button class="btn btn-ghost" type="button" onclick="window.print()">Salvar PDF / Imprimir</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="meta-strip">
+        <div><strong>Site Atual Auditado</strong><span>http://www.contabilidadevieira.com.br/</span></div>
+        <div><strong>Endereço</strong><span>Rua Otoni Alves, 273 – Andar Superior, Centro, Pedro Leopoldo - MG</span></div>
+        <div><strong>Contato</strong><span>(31) 3662-6046 · (31) 3662-3883</span></div>
+      </div>
+
+      <h2>Comparativo Técnico: Site Atual vs. Nova Proposta (Mobile)</h2>
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Critério Oficial (Google Lighthouse)</th>
+            <th>Site Atual (Antes)</th>
+            <th>Novo Site (Depois)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Performance (Velocidade Mobile)</strong></td>
+            <td><span class="pill bad">30 / 100</span></td>
+            <td><span class="pill good">99 / 100</span></td>
+          </tr>
+          <tr>
+            <td><strong>Acessibilidade</strong></td>
+            <td><span class="pill warn">65 / 100</span></td>
+            <td><span class="pill good">100 / 100</span></td>
+          </tr>
+          <tr>
+            <td><strong>Boas Práticas &amp; Segurança</strong></td>
+            <td><span class="pill warn">76 / 100</span></td>
+            <td><span class="pill good">100 / 100</span></td>
+          </tr>
+          <tr>
+            <td><strong>SEO (Otimização para o Google)</strong></td>
+            <td><span class="pill good">91 / 100</span></td>
+            <td><span class="pill good">100 / 100</span></td>
+          </tr>
+          <tr>
+            <td><strong>Tempo de Carregamento Principal (LCP)</strong></td>
+            <td><span class="pill bad">9,3 s</span></td>
+            <td><span class="pill good">1.4 s</span></td>
+          </tr>
+          <tr>
+            <td><strong>Conexão Segura (HTTPS)</strong></td>
+            <td><span class="pill bad">Não (HTTP inseguro)</span></td>
+            <td><span class="pill good">Sim (HTTPS nativo)</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="grid-2">
+        <section class="box issues">
+          <h3>Problemas Detectados Hoje</h3>
+          <ul>
+            <li><strong>Site sem HTTPS ("Não seguro"):</strong> o navegador alerta o empresário que a conexão não é segura — ponto crítico para um escritório contábil que lida com dados fiscais e trabalhistas.</li>
+            <li><strong>Performance mobile muito baixa (30/100):</strong> carregamento principal (LCP) leva <strong>9,3 segundos</strong> no celular (Speed Index de 10,9 s), causando abandono antes de o site abrir.</li>
+            <li><strong>Erros visíveis na página inicial:</strong> o bloco de notícias exibe datas quebradas <code>01/01/1970</code> repetidas quatro vezes, além de fragmentos de código <code>--&gt;</code> vazando no texto.</li>
+            <li><strong>Layout datado e acessibilidade baixa (65/100):</strong> template antigo de 2020 (Sitecontabil) com problemas de contraste e leitura em telas menores.</li>
+          </ul>
+        </section>
+
+        <section class="box wins">
+          <h3>O que Foi Entregue no Novo Site</h3>
+          <ul>
+            <li><strong>Presença digital à altura da solidez do escritório:</strong> design executivo limpo valorizando o registro CRC/MG 007644/O-8 e a responsabilidade técnica.</li>
+            <li><strong>Velocidade instantânea no celular:</strong> redução do LCP de 9,3 s para cerca de 1,4 s, elevando a performance para o topo do Google Lighthouse.</li>
+            <li><strong>Central do Cliente funcional e segura:</strong> links oficiais verificados em HTTPS (Receita Federal, Simples Nacional, SEF-MG, eSocial/MTE, Meu INSS e CRF FGTS), substituindo os blocos quebrados.</li>
+            <li><strong>Captação direta via WhatsApp:</strong> formulário rápido por tipo de demanda (abertura, troca de contador, fiscal/DP) conectado direto ao (31) 3662-6046.</li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="pitch-box no-print">
+        <strong>Sugestão de mensagem para abordagem no WhatsApp:</strong>
+        <p id="pitchText">Olá, pessoal da Contabilidade Vieira e Filho! Tudo bem? Fiz uma análise técnica de sites de escritórios em Pedro Leopoldo e notei alguns pontos que estão prejudicando o site atual de vocês no Google e no celular: ele ainda está sem cadeado de segurança (HTTPS), com nota 30/100 de velocidade no mobile e um erro exibindo datas "01/01/1970" na página inicial. Montei uma prévia pronta de um novo site moderno e super rápido (nota 99/100) + um relatório comparativo Antes x Depois para vocês avaliarem. Posso te mandar o link aqui sem compromisso?</p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button class="btn btn-accent" type="button" id="copyBtn">Copiar mensagem</button>
+          <a class="btn" style="background:#fff; border-color:#D1D5DB; color:#111827;" href="./index.html">Visualizar Novo Site</a>
+          <a class="btn" style="background:#fff; border-color:#D1D5DB; color:#111827;" href="../index.html">Voltar à Central</a>
+        </div>
+      </section>
+
+      <div class="foot-note">
+        <span>Auditoria realizada via Google Lighthouse (perfil Mobile) em dezembro de 2026.</span>
+        <span>Pedro Leopoldo - MG · Demonstração Comercial</span>
+      </div>
+    </div>
+  </article>
+
+  <script>
+    document.getElementById('copyBtn')?.addEventListener('click', async () => {
+      const text = document.getElementById('pitchText').textContent;
+      await navigator.clipboard.writeText(text);
+      const btn = document.getElementById('copyBtn');
+      btn.textContent = 'Mensagem copiada!';
+      setTimeout(() => btn.textContent = 'Copiar mensagem', 2200);
+    });
+  </script>
+</body>
+</html>

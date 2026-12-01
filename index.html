@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Propostas de Redesign &amp; Auditoria · Pedro Leopoldo - MG</title>
+  <style>
+    :root {
+      --bg: #0F172A;
+      --surface: #1E293B;
+      --card: #FFFFFF;
+      --ink: #0F172A;
+      --muted: #475569;
+      --border: #E2E8F0;
+      --good-bg: #DCFCE7;
+      --good-fg: #166534;
+      --bad-bg: #FEE2E2;
+      --bad-fg: #991B1B;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: #F8FAFC;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .hero {
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+      color: #F8FAFC;
+      padding: 52px 20px;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #38BDF8;
+      margin-bottom: 10px;
+    }
+    .hero h1 { margin: 0 0 12px; font-size: clamp(1.8rem, 3.6vw, 2.75rem); line-height: 1.15; }
+    .hero p { margin: 0; max-width: 68ch; color: #CBD5E1; font-size: 1.05rem; }
+    main { padding: 40px 20px 64px; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.06);
+    }
+    .card-thumb { position: relative; aspect-ratio: 1200 / 670; overflow: hidden; background: #E2E8F0; }
+    .card-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .status-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(15, 23, 42, 0.86);
+      color: #FDE68A;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.05em;
+    }
+    .card-body { padding: 22px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
+    .card h2 { margin: 0; font-size: 1.3rem; }
+    .sub { font-size: 0.88rem; color: var(--muted); margin: -8px 0 0; }
+    .scores {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.84rem;
+    }
+    .scores strong { display: block; font-size: 0.72rem; text-transform: uppercase; color: var(--muted); }
+    .bad { color: var(--bad-fg); font-weight: 800; }
+    .good { color: var(--good-fg); font-weight: 800; }
+    .btn-stack { margin-top: auto; display: grid; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+    }
+    .btn-primary { background: #0F172A; color: #FFFFFF; }
+    .btn-secondary { background: #FFFFFF; border-color: #CBD5E1; color: #0F172A; }
+    .btn-secondary:hover { background: #F1F5F9; }
+    @media (max-width: 960px) { .cards { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <span class="eyebrow">Prospecção Google Maps + Auditoria Lighthouse · Pedro Leopoldo - MG</span>
+      <h1>3 Novos Sites &amp; Relatórios Antes x Depois</h1>
+      <p>Selecionados entre 13 comércios locais auditados em Pedro Leopoldo - MG pelos piores indicadores técnicos (site suspenso, falta de HTTPS ou performance abaixo de 30/100).</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="cards">
+        <article class="card">
+          <div class="card-thumb">
+            <img src="./sorriso-essencial/assets/hero-mobile.webp" width="720" height="402" alt="Prévia visual do novo site Sorriso Essencial">
+            <span class="status-tag">CRÍTICO: SITE SUSPENSO HOJE</span>
+          </div>
+          <div class="card-body">
+            <h2>Sorriso Essencial</h2>
+            <p class="sub">Clínica Odontológica · Implantes e Reabilitação Oral · 5,0 ★ (821 avaliações no Google Maps)</p>
+            <div class="scores">
+              <div>
+                <strong>Antes (Atual)</strong>
+                <span class="bad">Perf: Fora do ar</span><br>
+                <span style="color:#64748B;">LCP: Conta Interrompida</span>
+              </div>
+              <div>
+                <strong>Depois (Novo Site)</strong>
+                <span class="good">Perf: 78 / 100</span><br>
+                <span style="color:#166534;">SEO/Acess/BP: 100/100/100</span>
+              </div>
+            </div>
+            <div class="btn-stack">
+              <a class="btn btn-primary" href="./sorriso-essencial/index.html">Abrir Novo Site →</a>
+              <a class="btn btn-secondary" href="./sorriso-essencial/relatorio.html">Abrir Relatório (Antes x Depois / PDF)</a>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-thumb">
+            <img src="./contabilidade-vieira/assets/hero-mobile.webp" width="720" height="402" alt="Prévia visual do novo site Contabilidade Vieira e Filho">
+            <span class="status-tag">SEM HTTPS · PERFORMANCE 30/100</span>
+          </div>
+          <div class="card-body">
+            <h2>Contabilidade Vieira e Filho</h2>
+            <p class="sub">Escritório de Contabilidade · CRC/MG 007644/O-8 · 4,7 ★ (13 avaliações no Google Maps)</p>
+            <div class="scores">
+              <div>
+                <strong>Antes (Atual)</strong>
+                <span class="bad">Perf: 30</span><br>
+                <span style="color:#64748B;">LCP: 9,3 s</span>
+              </div>
+              <div>
+                <strong>Depois (Novo Site)</strong>
+                <span class="good">Perf: 99 / 100</span><br>
+                <span style="color:#166534;">SEO/Acess/BP: 100/100/100</span>
+              </div>
+            </div>
+            <div class="btn-stack">
+              <a class="btn btn-primary" href="./contabilidade-vieira/index.html">Abrir Novo Site →</a>
+              <a class="btn btn-secondary" href="./contabilidade-vieira/relatorio.html">Abrir Relatório (Antes x Depois / PDF)</a>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-thumb">
+            <img src="./contabilidade-barros/assets/hero-mobile.webp" width="720" height="402" alt="Prévia visual do novo site Contabilidade Barros">
+            <span class="status-tag">PERFORMANCE 28/100 · BOAS PRÁTICAS 57/100</span>
+          </div>
+          <div class="card-body">
+            <h2>Contabilidade Barros</h2>
+            <p class="sub">Contabilidade Inteligente · +21 anos de mercado · 5,0 ★ (12 avaliações no Google Maps)</p>
+            <div class="scores">
+              <div>
+                <strong>Antes (Atual)</strong>
+                <span class="bad">Perf: 28</span><br>
+                <span style="color:#64748B;">LCP: 9,7 s</span>
+              </div>
+              <div>
+                <strong>Depois (Novo Site)</strong>
+                <span class="good">Perf: 92 / 100</span><br>
+                <span style="color:#166534;">SEO/Acess/BP: 100/100/100</span>
+              </div>
+            </div>
+            <div class="btn-stack">
+              <a class="btn btn-primary" href="./contabilidade-barros/index.html">Abrir Novo Site →</a>
+              <a class="btn btn-secondary" href="./contabilidade-barros/relatorio.html">Abrir Relatório (Antes x Depois / PDF)</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
